@@ -136,7 +136,7 @@ export function Runway() {
         </div>
       </div>
       <div className="rw-shop">
-        <small>Runway &nbsp; / &nbsp; {String(active + 1).padStart(2, "0")} of {titles.length}</small>
+        <small>The Kefene Edit</small>
         <div key={active} className="rw-list" aria-live="polite">
           <h3>{titles[active]}</h3>
           {pieces.map((p) => (
