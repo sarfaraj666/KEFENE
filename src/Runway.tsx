@@ -68,7 +68,6 @@ export function Runway() {
         }}
       >
         <div className="rw-heading">
-          <small>Kefene &nbsp; / &nbsp; {pieces[0].gender}swear</small>
           <h2>
             Try the <em>Look.</em>
           </h2>
