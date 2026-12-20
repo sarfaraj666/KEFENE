@@ -140,7 +140,7 @@ small,
   background: #201f1c;
   color: white;
 }
-.closed {
+.notice.closed {
   height: 0;
   visibility: hidden;
 }
