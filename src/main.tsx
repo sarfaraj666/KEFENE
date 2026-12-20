@@ -2,7 +2,7 @@ import { Runway } from "./Runway";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  BrowserRouter,
+  HashRouter,
   Link,
   NavLink,
   Routes,
@@ -455,9 +455,9 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(
-  <BrowserRouter>
+  <HashRouter>
     <Provider>
       <App />
     </Provider>
-  </BrowserRouter>,
+  </HashRouter>,
 );

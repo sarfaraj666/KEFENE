@@ -92,7 +92,7 @@ export function Runway() {
                   }
                 >
                   <img
-                    src={"/runway" + (i + 1) + ".webp"}
+                    src={import.meta.env.BASE_URL + "runway" + (i + 1) + ".webp"}
                     alt=""
                     draggable={false}
                     loading="lazy"

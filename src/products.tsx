@@ -29,7 +29,7 @@ export function Photo({
       >
         <img
           alt={alt}
-          src={"/runway" + (1 + Math.floor((id - 8) / 2)) + ".webp"}
+          src={import.meta.env.BASE_URL + "runway" + (1 + Math.floor((id - 8) / 2)) + ".webp"}
           loading={eager ? "eager" : "lazy"}
           onLoad={(e) => (e.currentTarget.dataset.ready = "true")}
         />
@@ -38,13 +38,13 @@ export function Photo({
   return (
     <img
       className={cls}
-      src={"/" + src + ".jpg"}
+      src={import.meta.env.BASE_URL + src + ".jpg"}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       onLoad={(e) => (e.currentTarget.dataset.ready = "true")}
       onError={(e) => {
         if (!e.currentTarget.src.endsWith("look1.jpg"))
-          e.currentTarget.src = "/look1.jpg";
+          e.currentTarget.src = import.meta.env.BASE_URL + "look1.jpg";
       }}
     />
   );
