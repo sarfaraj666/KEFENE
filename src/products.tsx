@@ -108,9 +108,6 @@ function Card({ p, initial }: { p: Product; initial?: string }) {
         </button>
       </div>
       <div className="row mt-4">
-        <small>
-          {p.gender} / {p.category}
-        </small>
         <Colors {...{ p, c, set }} />
       </div>
       <Link to={"/product/" + p.id + "?color=" + c}>{p.name}</Link>
@@ -190,9 +187,6 @@ export function Options({
     [error, warn] = useState(false);
   return (
     <div className="space-y-5">
-      <small>
-        {p.gender} / {p.category}
-      </small>
       <h2>{p.name}</h2>
       <p>{money(p.price)}</p>
       {!quick && <p>{p.description}</p>}
