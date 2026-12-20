@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Link,
   useNavigate,
@@ -256,6 +256,7 @@ export function Detail() {
     p = items[Number(id)],
     [params] = useSearchParams(),
     [side, set] = useState(0);
+  const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
   if (!p) return <Missing />;
   const related = items.filter((x) =>
     x.id !== p.id && x.gender === p.gender &&
@@ -269,7 +270,37 @@ export function Detail() {
     <div className="page">
       <div className="split">
         <div>
-          <Photo eager src={id + "-" + side} alt={p.name} cls="detail" />
+          <div
+            className="product-gallery"
+            role="region"
+            aria-label="Product photos. Swipe left or right to change photo."
+            tabIndex={0}
+            onDragStart={(e) => e.preventDefault()}
+            onPointerDown={(e) => {
+              if (!e.isPrimary || e.button !== 0) return;
+              swipe.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+              e.currentTarget.setPointerCapture(e.pointerId);
+            }}
+            onPointerCancel={() => { swipe.current = null; }}
+            onLostPointerCapture={() => { swipe.current = null; }}
+            onPointerUp={(e) => {
+              const start = swipe.current;
+              swipe.current = null;
+              if (!start || start.id !== e.pointerId) return;
+              const dx = e.clientX - start.x;
+              const dy = e.clientY - start.y;
+              if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5)
+                set((value) => 1 - value);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                e.preventDefault();
+                set((value) => 1 - value);
+              }
+            }}
+          >
+            <Photo eager src={id + "-" + side} alt={p.name + (side ? " — alternate view" : " — main view")} cls="detail" />
+          </div>
           <div className="flex gap-3 mt-3">
             {(p.id >= 8 ? ["Piece", "Full look"] : ["Front", "Back"]).map(
               (x, i) => (

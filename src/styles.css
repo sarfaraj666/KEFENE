@@ -520,6 +520,18 @@ dialog .row button {
 .detail {
   height: auto;
 }
+.product-gallery {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+.product-gallery:active {
+  cursor: grabbing;
+}
+.product-gallery:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
 .thumb {
   width: 80px;
 }
