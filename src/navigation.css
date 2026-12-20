@@ -1,0 +1,249 @@
+header:not(.transparent) {
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(16px);
+}
+header.transparent {
+  background: linear-gradient(#180f092e, transparent);
+}
+header .logo {
+  letter-spacing: 0.085em;
+  padding-left: 0.085em;
+}
+header nav {
+  gap: clamp(13px, 1.65vw, 34px);
+}
+header nav a,
+.menu-bottom a {
+  font-size: clamp(10px, 0.81vw, 13px);
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+  font-weight: 550;
+  gap: 4px;
+  padding: 13px 0;
+}
+header nav a:after {
+  bottom: 6px;
+  transform-origin: left;
+  transition: transform 0.36s;
+}
+header nav a svg {
+  transition: transform 0.35s;
+}
+header:has(.shown) nav a[href="/shop"] svg {
+  transform: rotate(180deg);
+}
+header .tools {
+  gap: 4px;
+}
+header .tools > * {
+  width: 44px;
+  height: 44px;
+  position: relative;
+  border-radius: 50%;
+}
+header .tools > *:hover {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+header .tools sup {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 20px;
+  font-size: 10px;
+  min-width: 16px;
+  height: 16px;
+  line-height: 16px;
+  text-align: center;
+}
+header.transparent .tools sup {
+  color: #231f1b;
+  background: #fff;
+}
+header .tools .theme-toggle {
+  margin: 0 19px 0 0;
+}
+header .theme-toggle:after {
+  content: "";
+  position: absolute;
+  right: -11px;
+  height: 18px;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.28;
+}
+header .mega {
+  padding: 32px 4.2vw 42px;
+  gap: 1.6vw;
+  border-block: 1px solid var(--line);
+  box-shadow: 0 24px 40px #150f080e;
+}
+.mega .shop-index {
+  width: 17%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-top: 10px;
+}
+.shop-index small {
+  margin-bottom: 6px;
+  opacity: 0.7;
+}
+.mega .shop-index a {
+  font: clamp(20px, 1.8vw, 38px)/1.2 var(--serif);
+  letter-spacing: -0.045em;
+  flex: none;
+  flex-direction: row;
+}
+.shop-index a:hover {
+  transform: translateX(5px);
+}
+.mega > a span {
+  width: 100%;
+  overflow: hidden;
+}
+.mega > a strong {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 450;
+}
+.mega > a:hover img,
+.menu-feature a:hover img {
+  transform: scale(1.06);
+}
+header .mobile {
+  width: 42px;
+  height: 44px;
+  margin-left: -10px;
+}
+.menu-bars {
+  display: grid;
+  gap: 6px;
+  width: 23px;
+}
+.menu-bars:before,
+.menu-bars:after {
+  content: "";
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+}
+.menu-bars:after {
+  width: 72%;
+}
+dialog[aria-label="Menu"] {
+  margin: 0;
+  width: min(100%, 530px);
+  padding: 0 6vw 20px;
+}
+dialog[aria-label="Menu"] > .row {
+  height: var(--nav);
+  margin: 0 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+dialog[aria-label="Menu"] > .row button {
+  width: 40px;
+  height: 40px;
+  margin-right: -8px;
+}
+.menu-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.menu-feature a {
+  position: relative;
+  overflow: hidden;
+  height: clamp(102px, 18svh, 185px);
+  background: #392d23;
+}
+.menu-feature img {
+  object-position: 85% top;
+}
+.menu-feature span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 42px 10px 12px;
+  color: white;
+  background: linear-gradient(transparent, #110b05ca);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(13px, 3.6vw, 17px);
+}
+.menu-body .menuLink {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(26px, 4.2svh, 38px);
+  height: clamp(47px, 7.4svh, 78px);
+  border-bottom: 1px solid var(--line);
+  animation: menu-in 0.45s both;
+}
+.menuLink svg {
+  opacity: 0.45;
+}
+.menuLink.active {
+  font-style: italic;
+}
+.menuLink.active svg {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+.menu-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+.menu-bottom .active {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+@media (max-width: 960px) {
+  header .tools .theme-toggle {
+    position: absolute;
+    margin: 0;
+    left: calc(4.2vw + 25px);
+  }
+  header .theme-toggle:after {
+    display: none;
+  }
+  header .tools {
+    gap: 0;
+    margin-right: -7px;
+  }
+  header .tools > * {
+    width: clamp(31px, 9vw, 42px);
+  }
+  header .tools a sup {
+    display: block;
+  }
+  header .tools svg {
+    width: 19px;
+  }
+  header .tools sup {
+    font-size: 9px;
+    min-width: 14px;
+    height: 14px;
+    line-height: 14px;
+  }
+}
+@media (max-width: 360px) {
+  header .tools > a {
+    display: none;
+  }
+  header .logo {
+    font-size: 26px;
+  }
+}

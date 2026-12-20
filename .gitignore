@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.jpg
+!public/*.jpg
+
+Kefene-*.zip

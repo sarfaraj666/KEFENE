@@ -1,0 +1,265 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--nav));
+  height: calc(100svh - 33px);
+  min-height: 610px;
+  display: flex;
+  align-items: center;
+  padding: var(--nav) 7vw 4svh;
+  background: #372619;
+  color: #fffaf2;
+}
+.closed + header + main .hero {
+  height: 100svh;
+}
+.hero .scene,
+.hero .scene:after,
+.hero .portrait {
+  position: absolute;
+  inset: 0;
+}
+.hero .scene {
+  z-index: -1;
+}
+.hero .portrait {
+  inset: -9px;
+  top: max(0px, calc(var(--nav) - 4.5vw));
+  mask-image: linear-gradient(transparent, black 40px);
+}
+.hero .portrait img {
+  object-position: 70% top;
+  transition: opacity 0.45s;
+}
+.hero .scene:after {
+  content: "";
+  background:
+    linear-gradient(90deg, #180f0866, transparent 68%),
+    linear-gradient(#100a063d, transparent 29%, transparent 65%, #130b0566);
+}
+[data-theme="dark"] .hero .scene:after {
+  background-color: #130c062e;
+}
+.hero small,
+.hero-actions a,
+.hero-scroll {
+  font:
+    550 11px/1.4 "DM Sans Variable",
+    sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.hero small {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  letter-spacing: 0.24em;
+}
+.hero small:before {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: currentColor;
+}
+.hero h1 {
+  font-size: min(8.55vw, 12.6svh);
+  line-height: 1.03;
+  letter-spacing: -0.069em;
+  margin: 0.25em 0 0.26em -0.045em;
+}
+.hero h1 span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.1em 0.13em 0.22em 0;
+  margin: -0.1em 0 -0.22em;
+}
+.hero h1 b {
+  display: inline-block;
+  font-weight: 400;
+}
+.hero h1 em {
+  font-weight: 400;
+  padding-right: 0.04em;
+}
+.hero p {
+  font-size: clamp(15px, 1.15vw, 20px);
+  max-width: 41ch;
+  line-height: 1.55;
+  color: #fffaf2ed;
+}
+.hero-actions {
+  display: flex;
+  gap: clamp(24px, 2.6vw, 52px);
+  align-items: center;
+  margin-top: clamp(26px, 4svh, 48px);
+}
+.hero-actions a {
+  height: 56px;
+  gap: 15px;
+  letter-spacing: 0.12em;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.hero-actions a:first-child {
+  color: #241f19;
+  background: #faf7f0;
+  padding: 0 26px;
+}
+.hero-actions a:last-child {
+  position: relative;
+}
+.hero-actions a:last-child:after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+.hero-actions svg {
+  width: 19px;
+  transition: transform 0.4s;
+}
+.hero-actions a:first-child:hover {
+  background: #e2d6c5;
+}
+.hero-actions a:first-child:hover svg {
+  transform: translate(3px, -3px);
+}
+.hero-actions a:last-child:hover svg {
+  transform: translateX(4px);
+}
+.hero-actions a:last-child:hover:after {
+  transform: scaleX(0.55);
+}
+.hero-actions a:active {
+  opacity: 0.72;
+}
+.hero .hero-scroll {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 18px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+}
+.hero-scroll i {
+  width: 1px;
+  height: 6svh;
+  background: #fff5;
+  overflow: hidden;
+}
+.hero-scroll i:before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: white;
+  animation: thread 2.3s ease-in-out infinite;
+}
+@keyframes thread {
+  0% {
+    transform: translateY(-100%);
+  }
+  75%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 680px) {
+  .hero {
+    align-items: flex-end;
+    padding: 0 6vw max(80px, 10svh);
+    min-height: 620px;
+    height: calc(100svh - 30px);
+  }
+  .hero .portrait {
+    top: max(0px, calc(var(--nav) - 7svh));
+    bottom: 12%;
+  }
+  .hero .portrait img {
+    object-position: 82% top;
+  }
+  .hero .scene:after {
+    background: linear-gradient(
+      #130b064f,
+      transparent 29%,
+      #1b100954 46%,
+      #1b1009ce 78%,
+      #1b1009 88%
+    );
+  }
+  .hero h1 {
+    font-size: min(14.1vw, 9.3svh);
+    margin: 0.32em 0 0.33em -0.045em;
+  }
+  .hero small {
+    font-size: 10px;
+    gap: 12px;
+  }
+  .hero p {
+    font-size: clamp(13px, 3.45vw, 17px);
+    max-width: 39ch;
+  }
+  .hero-actions {
+    gap: 5vw;
+    margin-top: 24px;
+  }
+  .hero-actions a {
+    font-size: clamp(9px, 2.36vw, 11px);
+    height: 48px;
+    gap: 1.6vw;
+    letter-spacing: 0.085em;
+  }
+  .hero-actions a:first-child {
+    padding: 0 3.4vw;
+  }
+  .hero-actions svg {
+    width: 16px;
+  }
+  .hero .hero-scroll {
+    font-size: 9px;
+    gap: 7px;
+  }
+  .hero-scroll i {
+    height: 4svh;
+  }
+}
+@media (max-width: 360px) {
+  .hero-actions {
+    gap: 3vw;
+  }
+  .hero-actions a {
+    font-size: 8.5px;
+  }
+  .hero-actions a:first-child {
+    padding: 0 10px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    min-height: 540px;
+    align-items: center;
+    padding: 66px 6vw 0;
+  }
+  .hero h1 {
+    font-size: 8vw;
+  }
+  .hero .portrait {
+    bottom: -9px;
+  }
+  .hero .portrait img {
+    object-position: 70% top;
+  }
+  .hero .scene:after {
+    background: linear-gradient(90deg, #130b0699, transparent);
+  }
+}
