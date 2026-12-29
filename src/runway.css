@@ -2,7 +2,7 @@ section.rw {
   --stage: #ebe7df;
   --studio: #ded8ce;
   display: grid;
-  grid-template-columns: 62% 38%;
+  grid-template-columns: minmax(0, 1fr);
   margin: 0;
   scroll-margin-top: var(--nav);
   border-bottom: 1px solid var(--line);
@@ -278,7 +278,7 @@ picture.rw-photo[data-crop="bottom"] img,
 }
 @media (max-width: 1030px) {
   section.rw {
-    grid-template-columns: 55% 45%;
+    grid-template-columns: minmax(0, 1fr);
   }
   .rw-model[data-offset="-1"] {
     left: 7%;
