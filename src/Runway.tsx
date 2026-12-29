@@ -134,7 +134,40 @@ export function Runway() {
           </button>
         </div>
       </div>
-
+      <div className="rw-shop">
+        <small>The Kefene Edit</small>
+        <div key={active} className="rw-list" aria-live="polite">
+          <h3>{titles[active]}</h3>
+          {pieces.map((p) => (
+            <div key={p.id} className="rw-item">
+              <Link to={"/product/" + p.id}>
+                <Photo src={p.id + "-0"} alt="" />
+                <span>
+                  {p.name}
+                  <br />
+                  <strong>{money(p.price)}</strong>
+                </span>
+              </Link>
+              <button
+                aria-label={"Save " + p.name}
+                aria-pressed={wish.includes(p.id)}
+                onClick={() => toggle(p.id)}
+              >
+                <Heart fill={wish.includes(p.id) ? "currentColor" : "none"} />
+              </button>
+              <button
+                aria-label={"Choose size for " + p.name}
+                onClick={() => buy(p, p.colors[0])}
+              >
+                <Plus />
+              </button>
+            </div>
+          ))}
+        </div>
+        <Link className="btn" to="/shop?edit=Runway">
+          Shop the runway <ArrowUpRight />
+        </Link>
+      </div>
     </section>
   );
 }
